@@ -928,9 +928,10 @@
             }, 5000);
         }
 
-        // Button hover effect
+        // Button hover effect (desktop & mobile)
         const submitBtn = document.querySelector('button[type="submit"]');
         if (submitBtn) {
+            // Desktop hover
             submitBtn.addEventListener('mouseenter', function() {
                 this.style.transform = 'scale(1.05)';
                 this.style.boxShadow = '0 10px 30px rgba(255,255,255,0.2)';
@@ -938,6 +939,18 @@
             submitBtn.addEventListener('mouseleave', function() {
                 this.style.transform = 'scale(1)';
                 this.style.boxShadow = 'none';
+            });
+
+            // Mobile touch
+            submitBtn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 10px 30px rgba(255,255,255,0.2)';
+            });
+            submitBtn.addEventListener('touchend', function() {
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                }, 150);
             });
         }
 
